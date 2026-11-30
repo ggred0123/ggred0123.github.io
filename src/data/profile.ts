@@ -336,7 +336,7 @@ export const education: Entry[] = [
     org: "B.S. in Computer Science and Engineering · Advisor: Prof. Jaehoon Lee",
     location: "Seoul, Korea",
     chip: "B.S.",
-    note: "GPA 4.3 / 4.5 · Early graduation in 3.5 years · Academic Excellence Award",
+    note: "GPA 4.3 / 4.5 · Early graduation in 3.5 years",
   },
 ];
 
