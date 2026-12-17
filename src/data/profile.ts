@@ -388,7 +388,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    period: "Jul. 2026 – Present",
+    period: "Jul. 2026 – Sep. 2026",
     title: "DPP — Dynamic Manipulation with World-Action Models",
     org: "BISPL, KAIST",
     area: "Robotics",
