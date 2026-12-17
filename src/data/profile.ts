@@ -101,6 +101,7 @@ export const highlights: Highlight[] = [
 export type NewsItem = { date: string; body: string };
 
 export const news: NewsItem[] = [
+  { date: "Dec. 2026", body: "Four papers accepted to ICLR 2027: DPP, FastOPD, DriftOPD, and Adjoint Guidance Flow." },
   { date: "Nov. 2026", body: "Started a research internship at NAVER AI Lab." },
   { date: "Nov. 2026", body: "Mind the Band is on arXiv." },
   { date: "Nov. 2026", body: "GALILEO is on arXiv." },
@@ -131,6 +132,66 @@ export type Publication = {
 export const ME = "Youngmin Kim";
 
 export const publications: Publication[] = [
+  {
+    title: "Dynamic Manipulation with World-Action Models via Counterfactual Planning",
+    figure: { src: "/paper/dynamic.webp", width: 480, height: 266 },
+    authors: ["Sunwoo Park", "Wonbin Lee", "Seonghyun Jin", "Youngmin Kim", "Jangho Park", "Jong Chul Ye"],
+    equalContribution: ["Sunwoo Park", "Wonbin Lee", "Seonghyun Jin", "Youngmin Kim"],
+    venue: "ICLR 2027",
+    venueShort: "ICLR 2027",
+    year: "2027",
+    area: "Robotics",
+    summary:
+      "Handles moving targets by counterfactual planning with a world-action model, reusing existing skills in real time on one consumer GPU.",
+    tags: ["World-Action Models", "Dynamic Manipulation", "Counterfactual Planning"],
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2609.33172" },
+      { label: "Project page", href: "https://methoder00.github.io/DPP/" },
+    ],
+    featured: true,
+  },
+  {
+    title: "FastOPD: On-Policy Distillation for Lightweight VLA Deployment",
+    figure: { src: "/paper/fastopd.webp", width: 480, height: 158 },
+    authors: ["Yoojin Oh", "Jeongsol Kim", "Yeonwoo Seo", "Jangho Park", "Seonghyun Jin", "Sunwoo Park", "Youngmin Kim", "Youngjun Jun", "Kyumin Choi", "Jong Chul Ye"],
+    venue: "ICLR 2027",
+    venueShort: "ICLR 2027",
+    year: "2027",
+    area: "Robotics",
+    summary:
+      "On-policy distillation of a large VLA into a compact student, using flow maps and a self-consistency objective.",
+    tags: ["VLA", "On-Policy Distillation", "Flow Maps"],
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2610.02832" },
+      { label: "Project page", href: "https://fastopd.github.io/" },
+    ],
+  },
+  {
+    title: "DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies",
+    figure: { src: "/paper/driftopd.webp", width: 480, height: 172 },
+    authors: ["Youngjun Jun", "Kyumin Choi", "Youngmin Kim", "Seonghyun Jin", "Sunwoo Park", "Jangho Park", "Jong Chul Ye"],
+    venue: "ICLR 2027",
+    venueShort: "ICLR 2027",
+    year: "2027",
+    area: "Robotics",
+    summary:
+      "Teacher-free, rollout-free sequence-level reverse-KL distillation for one-step VLA policies.",
+    tags: ["VLA", "Sequence-Level Distillation", "Reverse KL"],
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2610.00317" }],
+  },
+  {
+    title: "Adjoint Guidance Flow: Amortized Critic Guidance for VLA Policies",
+    figure: { src: "/paper/adjoint.webp", width: 480, height: 260 },
+    authors: ["Jeongsol Kim", "Youngjun Jun", "Kyumin Choi", "Youngmin Kim", "Seonghyun Jin", "Sunwoo Park", "Jangho Park", "Kwanyoung Kim", "Jong Chul Ye"],
+    venue: "ICLR 2027",
+    venueShort: "ICLR 2027",
+    year: "2027",
+    area: "Robotics",
+    summary:
+      "Amortized critic guidance for frozen VLAs via optimal control: 3.6× faster than QGF with 7× fewer parameters.",
+    tags: ["VLA", "Flow Models", "Critic Guidance"],
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.34944" }],
+  },
   {
     title: "CRePE: Curved Ray Expectation Positional Encoding for Unified-Camera-Controlled Video Generation",
     figure: { src: "/paper/crepe.webp", width: 480, height: 308 },
@@ -186,53 +247,6 @@ export const publications: Publication[] = [
     featured: true,
   },
   {
-    title: "Dynamic Manipulation with World-Action Models via Counterfactual Planning",
-    figure: { src: "/paper/dynamic.webp", width: 480, height: 266 },
-    authors: ["Sunwoo Park", "Wonbin Lee", "Seonghyun Jin", "Youngmin Kim", "Jangho Park", "Jong Chul Ye"],
-    equalContribution: ["Sunwoo Park", "Wonbin Lee", "Seonghyun Jin", "Youngmin Kim"],
-    venue: "arXiv preprint (under review)",
-    venueShort: "arXiv 2026",
-    year: "2026",
-    area: "Robotics",
-    summary:
-      "Handles moving targets by counterfactual planning with a world-action model, reusing existing skills in real time on one consumer GPU.",
-    tags: ["World-Action Models", "Dynamic Manipulation", "Counterfactual Planning"],
-    links: [
-      { label: "arXiv", href: "https://arxiv.org/abs/2609.33172" },
-      { label: "Project page", href: "https://methoder00.github.io/DPP/" },
-    ],
-    featured: true,
-  },
-  {
-    title: "FastOPD: On-Policy Distillation for Lightweight VLA Deployment",
-    figure: { src: "/paper/fastopd.webp", width: 480, height: 158 },
-    authors: ["Yoojin Oh", "Jeongsol Kim", "Yeonwoo Seo", "Jangho Park", "Seonghyun Jin", "Sunwoo Park", "Youngmin Kim", "Youngjun Jun", "Kyumin Choi", "Jong Chul Ye"],
-    venue: "arXiv preprint (under review)",
-    venueShort: "arXiv 2026",
-    year: "2026",
-    area: "Robotics",
-    summary:
-      "On-policy distillation of a large VLA into a compact student, using flow maps and a self-consistency objective.",
-    tags: ["VLA", "On-Policy Distillation", "Flow Maps"],
-    links: [
-      { label: "arXiv", href: "https://arxiv.org/abs/2610.02832" },
-      { label: "Project page", href: "https://fastopd.github.io/" },
-    ],
-  },
-  {
-    title: "DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies",
-    figure: { src: "/paper/driftopd.webp", width: 480, height: 172 },
-    authors: ["Youngjun Jun", "Kyumin Choi", "Youngmin Kim", "Seonghyun Jin", "Sunwoo Park", "Jangho Park", "Jong Chul Ye"],
-    venue: "arXiv preprint (under review)",
-    venueShort: "arXiv 2026",
-    year: "2026",
-    area: "Robotics",
-    summary:
-      "Teacher-free, rollout-free sequence-level reverse-KL distillation for one-step VLA policies.",
-    tags: ["VLA", "Sequence-Level Distillation", "Reverse KL"],
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2610.00317" }],
-  },
-  {
     title: "Don't Throw Away the Tail: Action Upcycling for Policy Acceleration",
     figure: { src: "/paper/upcycling.webp", width: 480, height: 246 },
     authors: ["Taesung Kwon", "Jangho Park", "Sunwoo Park", "Youngmin Kim", "Seonghyun Jin", "Youngjun Jun", "Kyumin Choi", "Jong Chul Ye"],
@@ -244,19 +258,6 @@ export const publications: Publication[] = [
       "Training-free reuse of discarded action-chunk tails, cutting policy calls by 1.2–1.7× with no loss in success rate.",
     tags: ["VLA", "Policy Acceleration", "Action Chunking"],
     links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.34911" }],
-  },
-  {
-    title: "Adjoint Guidance Flow: Amortized Critic Guidance for VLA Policies",
-    figure: { src: "/paper/adjoint.webp", width: 480, height: 260 },
-    authors: ["Jeongsol Kim", "Youngjun Jun", "Kyumin Choi", "Youngmin Kim", "Seonghyun Jin", "Sunwoo Park", "Jangho Park", "Kwanyoung Kim", "Jong Chul Ye"],
-    venue: "arXiv preprint (under review)",
-    venueShort: "arXiv 2026",
-    year: "2026",
-    area: "Robotics",
-    summary:
-      "Amortized critic guidance for frozen VLAs via optimal control: 3.6× faster than QGF with 7× fewer parameters.",
-    tags: ["VLA", "Flow Models", "Critic Guidance"],
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.34944" }],
   },
   {
     title: "DMD-augmented Unpaired Neural Schrödinger Bridge for Ultra-Low Field MRI Enhancement",
@@ -355,7 +356,7 @@ export const experience: Entry[] = [
     org: "Advisor: Prof. Jong Chul Ye",
     location: "Seoul, Korea",
     chip: "Research",
-    bullets: ["3D vision and generative modeling for robotics."],
+    bullets: ["3D vision and generative modeling for robotics; four ICLR 2027 papers on world-action models and VLA policies."],
   },
   {
     period: "Jun. 2025 – Aug. 2026",
@@ -391,7 +392,7 @@ export const projects: Project[] = [
     title: "DPP — Dynamic Manipulation with World-Action Models",
     org: "BISPL, KAIST",
     area: "Robotics",
-    body: "Counterfactual planning with a world-action model for manipulating moving targets.",
+    body: "Counterfactual planning with a world-action model for manipulating moving targets; accepted at ICLR 2027.",
     link: { label: "Project page", href: "https://methoder00.github.io/DPP/" },
     featured: true,
   },
