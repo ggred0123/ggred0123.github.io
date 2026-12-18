@@ -24,7 +24,10 @@ h2{font-size:clamp(30px,3vw,43px);letter-spacing:-.065em}
 .paper,details{background:white;border:2px solid var(--ink);border-radius:14px;box-shadow:3px 4px var(--ink);overflow:hidden}
 .paper{display:flex;flex-direction:column}.figure{height:230px}.figure img{max-height:198px}
 .copy{padding:26px;background:#e6f6ff;flex:1;border-top:2px solid var(--ink);display:flex;flex-direction:column}
-.copy p{flex:1}.paper:nth-child(4n+2) .copy,.paper:nth-child(4n+3) .copy{background:#fff1c6}
+.copy p{flex:1}.paper[data-status="preprint"] .copy{background:#fff1c6}
+.venue{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:700;letter-spacing:0}
+.venue.accepted{background:#075798;color:#fff}
+.venue.preprint{background:#ffce59;color:#513300}
 details{padding:22px 26px;margin-bottom:18px}details[open]{background:#eef8ef}
 footer{background:#def3fd}footer .actions{justify-content:start}
 @media(max-width:1050px){#news{grid-template-columns:32% 1fr}.intro{padding-top:44px}}

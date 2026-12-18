@@ -35,8 +35,10 @@ const figure=x=>x.figure?`<div class="figure"><img src="assets${x.figure.src}" a
 const links=x=>(x.links||[]).map(l=>ext(l.href,l.label+' '+arrow)).join('')
 const authors=x=>x.authors.map(n=>(n===p.name?'<strong>'+n+'</strong>':n)+(x.equalContribution?.includes(n)?'*':'')).join(', ')
 const byline=x=>`<p class="byline">${x.authors.map((n,i)=>`<span>${n===p.name?'<strong>'+n+'</strong>':n}${x.equalContribution?.includes(n)?'<sup>*</sup>':''}${i<x.authors.length-1?',':''}</span>`).join(' ')}</p>`
-const paperGrid=featured=>`<div class="papers">${papers.map((x,i)=>!!x.featured!==featured?'':`<article class="paper">
-${figure(x)}<div class="copy"><div class="meta">${x.venueShort} &nbsp; / &nbsp; ${x.area}</div><h3><button data-paper="${i}">${x.title}</button></h3>
+const paperStatus=x=>/^arxiv\b/i.test(x.venueShort)?'preprint':'accepted'
+const venueLabel=(x,label)=>C?`<span class="venue ${paperStatus(x)}">${label}</span>`:label
+const paperGrid=featured=>`<div class="papers">${papers.map((x,i)=>!!x.featured!==featured?'':`<article class="paper" data-status="${paperStatus(x)}">
+${figure(x)}<div class="copy"><div class="meta">${venueLabel(x,x.venueShort)} &nbsp; / &nbsp; ${x.area}</div><h3><button data-paper="${i}">${x.title}</button></h3>
 ${C?byline(x):''}${!B?`<p>${x.summary}</p>`:''}<div class="links">${links(x)}<button data-paper="${i}">Details +</button></div></div></article>`).join('')}</div>`
 const allLabel=`All ${papers.length} papers ↓`
 const research=`${head('research',B?'Selected research':'Selected papers',`<button data-all aria-controls="more-papers" aria-expanded="false">${allLabel}</button>`)}${C?'<p class="author-key">* Equal contribution</p>':''}
@@ -77,7 +79,7 @@ $('[data-collapse]').onclick=()=>{
 }
 document.querySelectorAll('[data-paper]').forEach(btn=>btn.onclick=()=>{
  const x=papers[+btn.dataset.paper]
- $('#detail').innerHTML=`<div class="meta">${x.venue} · ${x.area}</div><h3>${x.title}</h3><p>${authors(x)}${x.equalContribution?'<br>* Equal contribution':''}</p>${figure(x)}<p>${x.summary}</p><p>${x.tags.join(' · ')}</p><div class="links">${links(x)}</div>`
+ $('#detail').innerHTML=`<div class="meta">${venueLabel(x,x.venue)} · ${x.area}</div><h3>${x.title}</h3><p>${authors(x)}${x.equalContribution?'<br>* Equal contribution':''}</p>${figure(x)}<p>${x.summary}</p><p>${x.tags.join(' · ')}</p><div class="links">${links(x)}</div>`
  $('dialog').showModal()
  $('dialog').scrollTop=0
 })
