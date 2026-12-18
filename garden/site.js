@@ -35,9 +35,13 @@ const figure=x=>x.figure?`<div class="figure"><img src="assets${x.figure.src}" a
 const links=x=>(x.links||[]).map(l=>ext(l.href,l.label+' '+arrow)).join('')
 const authors=x=>x.authors.map(n=>(n===p.name?'<strong>'+n+'</strong>':n)+(x.equalContribution?.includes(n)?'*':'')).join(', ')
 const byline=x=>`<p class="byline">${x.authors.map((n,i)=>`<span>${n===p.name?'<strong>'+n+'</strong>':n}${x.equalContribution?.includes(n)?'<sup>*</sup>':''}${i<x.authors.length-1?',':''}</span>`).join(' ')}</p>`
-const research=`${head('research',B?'Selected research':'Selected papers','<button data-all aria-expanded="false">All 12 papers →</button>')}${C?'<p class="author-key">* Equal contribution</p>':''}<div class="papers">${papers.map((x,i)=>`<article class="paper" ${!x.featured?'hidden':''}>
+const paperGrid=featured=>`<div class="papers">${papers.map((x,i)=>!!x.featured!==featured?'':`<article class="paper">
 ${figure(x)}<div class="copy"><div class="meta">${x.venueShort} &nbsp; / &nbsp; ${x.area}</div><h3><button data-paper="${i}">${x.title}</button></h3>
 ${C?byline(x):''}${!B?`<p>${x.summary}</p>`:''}<div class="links">${links(x)}<button data-paper="${i}">Details +</button></div></div></article>`).join('')}</div>`
+const allLabel=`All ${papers.length} papers ↓`
+const research=`${head('research',B?'Selected research':'Selected papers',`<button data-all aria-controls="more-papers" aria-expanded="false">${allLabel}</button>`)}${C?'<p class="author-key">* Equal contribution</p>':''}
+${paperGrid(true)}
+<div id="more-papers" hidden><div class="head"><h3>More papers</h3><button data-collapse>Selected only ↑</button></div>${paperGrid(false)}</div>`
 const timeline=`${head('timeline',A?'Background':'Education & experience')}<div class="bio">${A?'':'<img src="assets/face.jpg" alt="Youngmin Kim">'}<div><h3>${p.role}</h3><p>${ext(p.labUrl,p.lab)} · Prof. ${p.advisor}</p><p>${p.heroText} ${p.bio[0]}</p></div></div>
 <div class="columns">${[education,experience].map((group,i)=>`<div><h3>${i?'Experience':'Education'}</h3>${group.map(x=>`<article><time>${x.period}</time><h4>${x.title}</h4><p>${x.org} · ${x.location}</p><p>${x.note||x.bullets.join(' ')}</p></article>`).join('')}</div>`).join('')}</div>
 <details><summary>Honors & technical skills</summary><div class="columns"><div>${awards.map(a=>`<article><time>${a.date}</time><h4>${a.title}</h4><p>${a.org}</p></article>`).join('')}</div><div>${skills.map(s=>`<article><h4>${s.label}</h4><p>${s.items}</p></article>`).join('')}</div></div></details>`
@@ -61,9 +65,15 @@ $('.more').onclick=function(){
 $('[data-all]').onclick=function(){
  const all=this.getAttribute('aria-expanded')!=='true'
  this.setAttribute('aria-expanded',all)
- document.querySelectorAll('.paper').forEach((el,i)=>el.hidden=!all&&!papers[i].featured)
- this.textContent=all?'Selected only ←':'All 12 papers →'
- $('#research h2').lastChild.textContent=all?'All papers':B?'Selected research':'Selected papers'
+ $('#more-papers').hidden=!all
+ this.textContent=all?'Selected only ↑':allLabel
+ if(all)$('#more-papers').scrollIntoView()
+}
+$('[data-collapse]').onclick=()=>{
+ const toggle=$('[data-all]')
+ toggle.click()
+ toggle.focus({preventScroll:true})
+ $('#research').scrollIntoView()
 }
 document.querySelectorAll('[data-paper]').forEach(btn=>btn.onclick=()=>{
  const x=papers[+btn.dataset.paper]

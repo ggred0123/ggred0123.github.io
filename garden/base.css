@@ -99,3 +99,6 @@ html:has(dialog[open]){overflow:hidden}
  footer .actions a:last-child{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+#more-papers{padding-top:44px;scroll-margin-top:8px}
+#research #more-papers .head{margin-bottom:24px}
