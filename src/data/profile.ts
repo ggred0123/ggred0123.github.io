@@ -446,6 +446,7 @@ export const projects: Project[] = [
 ];
 
 export const awards = [
+  { date: "Sep. 2026 – Present", title: "Government-sponsored Scholarship", org: "KAIST" },
   { date: "Aug. 2026", title: "Graduated with Great Honors", org: "Korea University" },
   { date: "2024 – 2026", title: "Semester High Honors (×5)", org: "Korea University · every semester, Spring 2024 – Spring 2026" },
   { date: "Fall 2024", title: "Dean's List", org: "Korea University" },

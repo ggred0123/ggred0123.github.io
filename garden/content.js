@@ -616,6 +616,11 @@ const content = {
   ],
   "awards": [
     {
+      "date": "Sep. 2026 – Present",
+      "title": "Government-sponsored Scholarship",
+      "org": "KAIST"
+    },
+    {
       "date": "Aug. 2026",
       "title": "Graduated with Great Honors",
       "org": "Korea University"
