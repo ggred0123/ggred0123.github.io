@@ -446,9 +446,9 @@ export const projects: Project[] = [
 ];
 
 export const awards = [
-  { date: "Aug. 2026", title: "Graduated with Highest Honors", org: "Korea University" },
-  { date: "2024 – 2026", title: "Semester Highest Honors (×5)", org: "Korea University · every semester, Spring 2024 – Spring 2026" },
-  { date: "Fall 2024", title: "Academic Excellence Award", org: "Korea University" },
+  { date: "Aug. 2026", title: "Graduated with Great Honors", org: "Korea University" },
+  { date: "2024 – 2026", title: "Semester High Honors (×5)", org: "Korea University · every semester, Spring 2024 – Spring 2026" },
+  { date: "Fall 2024", title: "Dean's List", org: "Korea University" },
 ];
 
 export const skills = [
