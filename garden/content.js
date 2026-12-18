@@ -616,18 +616,18 @@ const content = {
   ],
   "awards": [
     {
-      "date": "Jan. 2025",
-      "title": "Academic Excellence Award",
+      "date": "Aug. 2026",
+      "title": "Graduated with Highest Honors",
       "org": "Korea University"
     },
     {
-      "date": "2024 – 2025",
-      "title": "Semester Highest Honors (×3)",
-      "org": "Korea University · Feb. 2025, Aug. 2024, Feb. 2024"
+      "date": "2024 – 2026",
+      "title": "Semester Highest Honors (×5)",
+      "org": "Korea University · every semester, Spring 2024 – Spring 2026"
     },
     {
-      "date": "Aug. 2023",
-      "title": "Semester Honors",
+      "date": "Fall 2024",
+      "title": "Academic Excellence Award",
       "org": "Korea University"
     }
   ],
