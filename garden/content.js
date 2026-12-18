@@ -61,7 +61,7 @@ const content = {
     "summary": "Building geometry-aware visual representations and generative models for spatial perception, interaction, and medical imaging.",
     "heroText": "I work on world models for robotics, built on 3D vision and generative modeling: camera-controlled video generation, geometry-aware encodings, and vision-language-action policies.",
     "bio": [
-      "Before starting my M.S., I spent a year as a research intern at BISPL and earned my B.S. in Computer Science and Engineering from Korea University in 3.5 years."
+      "Before starting my M.S., I spent a year as a research intern at BISPL and earned my B.S. in Computer Science and Engineering from Korea University."
     ],
     "interests": [
       "3D Vision",
