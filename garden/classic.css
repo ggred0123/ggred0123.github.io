@@ -53,3 +53,7 @@ footer{border-top:1px solid #b8c8d8;margin:40px 0 24px}
 }
 @media(max-width:365px){nav{gap:9px;font-size:12px}.links{clear:both;padding-top:4px}}
 @media print{nav,.switch,summary,footer{display:none}article,.entry{break-inside:avoid}}
+.switch{background:#173a5b;color:white;gap:8px;padding:7px 12px;border:0;white-space:nowrap}
+.switch:hover{background:#24587f;text-decoration:none}
+@media(max-width:410px){.switch{gap:5px;padding:7px 8px}}
+@media(max-width:350px){.switch svg{display:none}}

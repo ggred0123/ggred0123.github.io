@@ -1,0 +1,19 @@
+.static-link,.switch{display:inline-flex;align-items:center;flex-shrink:0}
+@view-transition{navigation:auto}
+@keyframes view-reveal{
+  from{clip-path:circle(0 at var(--vx,85vw) var(--vy,40px))}
+  to{clip-path:circle(145vmax at var(--vx,85vw) var(--vy,40px))}
+}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-reveal]::view-transition-new(root){
+    animation:view-reveal .52s cubic-bezier(.38,0,.22,1) both
+  }
+  :root[data-reveal="fallback"] body{animation:view-reveal .52s cubic-bezier(.38,0,.22,1) backwards}
+  .switch,.static-link{transition:background .18s,transform .18s}
+  .switch:active{transform:scale(.96)}
+  .switch:hover svg,.static-link:hover svg{transform:rotate(-9deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(root){animation-duration:0s}
+}

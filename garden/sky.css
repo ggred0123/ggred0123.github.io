@@ -162,6 +162,13 @@ footer{background:#def3fd}footer .actions{justify-content:start}
 @media(max-width:1050px){.driving #moveHint{display:none}}
 @media(max-width:700px){#codeTools{bottom:76px}#codeTools button{font-size:12px}}
 @media(max-height:500px){#codeList{grid-template-columns:1fr 1fr}}
-.static-link{white-space:nowrap;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.static-link{white-space:nowrap;font-size:14px;font-weight:700;gap:7px;background:#ffcf56;border:2px solid var(--ink);border-radius:9px;box-shadow:0 3px var(--ink);padding:10px 15px}
 @media(max-width:900px){header.wrap{gap:12px}.static-link{font-size:13px}}
 @media(max-width:540px){header.wrap{gap:10px}.logo{font-size:0;gap:0}header .cv{gap:4px;padding:6px 8px}}
+
+header.wrap{column-gap:clamp(12px,2.3vw,36px)}
+.static-link:hover{color:var(--ink);background:#ffe395;transform:translateY(-2px)}
+.static-link:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}
+@media(max-width:1100px){header.wrap{column-gap:12px}header nav{gap:15px}}
+@media(max-width:700px){.static-link{padding:6px 10px;gap:5px}}
+@media(max-width:365px){header.wrap{column-gap:8px}.static-link{padding-inline:7px}header .cv svg{display:none}}

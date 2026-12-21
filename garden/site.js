@@ -15,7 +15,7 @@ const sections={news:A?'Recent news':B?'Updates':'Latest news',research:A?'Publi
 const order=B?['research','news','projects','timeline']:C?['news','research','timeline']:['news','research','timeline','projects']
 const header=`<header class="wrap"><a href="#home" class="logo">${logo}${A?'<em>YK</em>':B?'Youngmin Kim':'Youngmin'}</a>
 <nav id="menu">${order.map(k=>`<a href="#${k}">${k==='news'?'News':sections[k]}</a>`).join('')}<a href="#contact">Contact</a></nav>
-${C?'<a class="static-link" href="classic.html">Static view</a>':''}${cv(A?'Curriculum vitae':B?'Download CV':'My CV')}<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Toggle menu">${icon('<path d="M2 7h20M2 16h20"/>',24)}</button></header>`
+${C?'<a class="static-link" href="classic.html"><svg width="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 1.5h9l5 5v12H3zM12 2v5h5M6 10h8m-8 4h6"/></svg>Static view</a>':''}${cv(A?'Curriculum vitae':B?'Download CV':'My CV')}<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Toggle menu">${icon('<path d="M2 7h20M2 16h20"/>',24)}</button></header>`
 const role=`M.S. Student at <strong>KAIST AI</strong> · ${ext(p.labUrl,'BISPL')}`
 const hero=A?`<div class="intro"><div class="kicker">3D Vision &amp; Robotics</div>
 <h1>Youngmin <em>Kim</em></h1><p class="role">${role}</p>
