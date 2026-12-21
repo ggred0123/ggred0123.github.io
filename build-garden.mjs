@@ -14,4 +14,6 @@ for (const [path, url] of [['publications', '/#research'], ['projects', '/']]) {
     `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${url}"><title>Youngmin Kim</title><a href="${url}">Youngmin Kim</a></html>`)
 }
 
-writeFileSync('out/classic.html', classic())
+const profile = classic()
+writeFileSync('out/index.html', profile)
+writeFileSync('out/classic.html', profile)

@@ -24,7 +24,7 @@ function paper(x){
 const entries = items => items.map(x=>`<div class="entry"><time>${esc(x.period||x.date)}</time>
   <div><strong>${esc(x.title)}</strong><br>${esc(x.org)}
   ${x.note?`<br>${esc(x.note)}`:''}${x.bullets?`<br>${esc(x.bullets.join(' '))}`:''}</div></div>`).join('\n')
-export function classic(home='./'){
+export function classic(){
 return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,11 +32,16 @@ return `<!doctype html>
 <meta name="description" content="${esc(p.name+' · '+p.role+'. '+p.heroText)}">
 <link rel="canonical" href="https://ggred0123.github.io/">
 <link rel="stylesheet" href="classic.css?v=2">
-<script>try{localStorage.setItem('yk-view','static')}catch{}</script>
+<script>
+  const view = new URLSearchParams(location.search).get('view')
+  if (view === 'interactive' || view === '3d') {
+    location.replace('interactive.html' + location.search + location.hash)
+  }
+</script>
 <link rel="stylesheet" href="view-switch.css">
 <script src="view-switch.js"></script>
 </head><body id="home">
-<nav aria-label="Main"><a href="#news">News</a><a href="#research">Publications</a><a href="#timeline">Education &amp; Experience</a><a href="#honors">Honors</a><a class="switch" href="${home}?view=interactive"><svg aria-hidden="true" viewBox="0 0 24 20" width="20"><path fill="currentColor" d="M11 0h2v4h7v4h3v8h-3v3H4v-3H1V8h3V4h7z"/><path fill="#183651" d="M6 7h12v9H6z"/><path fill="#92ffdb" d="M9 9h2v4H9zm4 0h2v4h-2z"/></svg>Interactive view</a></nav>
+<nav aria-label="Main"><a href="#news">News</a><a href="#research">Publications</a><a href="#timeline">Education &amp; Experience</a><a href="#honors">Honors</a><a class="switch" href="interactive.html"><svg aria-hidden="true" viewBox="0 0 24 20" width="20"><path fill="currentColor" d="M11 0h2v4h7v4h3v8h-3v3H4v-3H1V8h3V4h7z"/><path fill="#183651" d="M6 7h12v9H6z"/><path fill="#92ffdb" d="M9 9h2v4H9zm4 0h2v4h-2z"/></svg>Interactive view</a></nav>
 <main>
 <header>
 <img src="assets${p.photo}" alt="Youngmin Kim" width="180" height="240">
