@@ -162,3 +162,6 @@ footer{background:#def3fd}footer .actions{justify-content:start}
 @media(max-width:1050px){.driving #moveHint{display:none}}
 @media(max-width:700px){#codeTools{bottom:76px}#codeTools button{font-size:12px}}
 @media(max-height:500px){#codeList{grid-template-columns:1fr 1fr}}
+.static-link{white-space:nowrap;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+@media(max-width:900px){header.wrap{gap:12px}.static-link{font-size:13px}}
+@media(max-width:540px){header.wrap{gap:10px}.logo{font-size:0;gap:0}header .cv{gap:4px;padding:6px 8px}}

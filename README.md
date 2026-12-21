@@ -5,3 +5,5 @@ The live homepage is in `garden/`. Edit `garden/content.js` for research and pro
 Run `npm run build`, then `python3 -m http.server 8000 --bind 127.0.0.1 --directory out` to preview the export. Pushes to main deploy this export through GitHub Pages.
 
 The previous Next.js source is preserved in `src/`. Use `npm run dev` or `npm run build:legacy` for that version.
+
+The build generates `classic.html` from `classic.mjs` and the same profile data. Edit `garden/classic.css` for its styling. The static profile works without JavaScript. Visitors can switch back at `/?view=interactive`.
