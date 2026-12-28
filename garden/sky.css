@@ -172,3 +172,9 @@ header.wrap{column-gap:clamp(12px,2.3vw,36px)}
 @media(max-width:1100px){header.wrap{column-gap:12px}header nav{gap:15px}}
 @media(max-width:700px){.static-link{padding:6px 10px;gap:5px}}
 @media(max-width:365px){header.wrap{column-gap:8px}.static-link{padding-inline:7px}header .cv svg{display:none}}
+
+.aiChoice{display:flex;align-items:center;gap:6px;padding:2px 13px;font-size:12px;cursor:pointer;line-height:1.35}
+.aiChoice input{margin:0;accent-color:#075798}
+.chatForm button:disabled,#chatPanel[aria-busy] .chips{opacity:.55;pointer-events:none}
+#chatPanel .chatTop small{line-height:1.35}
+#chatPanel #messages{min-height:0}

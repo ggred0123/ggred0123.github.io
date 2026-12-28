@@ -1,4 +1,4 @@
-// Local guide with English replies. Messages stay in this tab. Only predefined garden actions are executable.
+// Commands and quick replies run locally. The model only returns text.
 (()=>{
 document.body.insertAdjacentHTML('beforeend',`
 <aside id="chatPanel" hidden aria-labelledby="chatTitle">
@@ -6,10 +6,17 @@ document.body.insertAdjacentHTML('beforeend',`
  <button id="closeChat" aria-label="Close chat">${icon('<path d="M6 6l12 12M6 18 18 6"/>',23)}</button></div>
  <div id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
  <div class="chips"></div>
+ <label class="aiChoice"><input type="checkbox" id="useAI" checked> Send typed questions to Cloudflare AI</label>
  <form class="chatForm"><input type="text" maxlength="300" autocomplete="off" aria-label="Message Bit" required>
  <button aria-label="Send">${icon('<path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.5"/>',22)}</button></form>
 </aside>`)
 const panel=$('#chatPanel'),ask=$('#ask'),input=$('.chatForm input'),log=$('#messages')
+const useAI=$('#useAI'),status=$('.chatTop small'),submit=$('.chatForm button')
+let busy=false,retryAt=0
+function updateStatus(){
+ status.textContent=busy?'Thinking…':!useAI.checked?'Local replies only':Date.now()<retryAt?'AI unavailable · Local replies':'AI guide · Answers may be inaccurate'
+}
+useAI.onchange=updateStatus
 let lastPaper=null,mode='home',hideTimer=0
 const prompts={
  home:['Research','Papers','Build something','Contact'],
@@ -17,14 +24,14 @@ const prompts={
  paper:['ICLR 2027','3D vision','Robotics','MRI','Menu']
 }
 function labels(){
- $('.chatTop small').textContent='Site guide · Local replies'
+ updateStatus()
  input.placeholder='Ask Bit or type a command…'
  const chips=$('.chips')
  chips.replaceChildren()
  for(const prompt of prompts[mode]){
   const b=document.createElement('button')
   b.textContent=prompt
-  b.onclick=()=>send(b.textContent)
+  b.onclick=()=>send(b.textContent,false)
   chips.append(b)
  }
 }
@@ -47,6 +54,9 @@ function message(text,user=false,links=[]){
  log.append(box)
  while(log.children.length>60)log.firstChild.remove()
  log.scrollTop=log.scrollHeight
+ if(!user&&box.offsetHeight>log.clientHeight-20){
+  log.scrollTop+=box.getBoundingClientRect().top-log.getBoundingClientRect().top-10
+ }
 }
 function welcome(){
  message('Hello! I’m Bit. Ask me about Youngmin’s research, or say “launch a rocket” to change the garden.')
@@ -93,16 +103,62 @@ function list(filter,heading){
  const result=papers.flatMap((x,i)=>filter(x)?[[names[i]+' · '+x.venueShort,()=>explain(i)]]:[])
  message(heading,false,result)
 }
-function send(text){
+async function askAI(question){
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),12000)
+ busy=true
+ panel.setAttribute('aria-busy','true')
+ updateStatus()
+ submit.disabled=useAI.disabled=true
+ const pending=document.createElement('div')
+ pending.className='response'
+ pending.textContent='Thinking…'
+ log.append(pending)
+ log.scrollTop=log.scrollHeight
+ try{
+  const response=await fetch('https://yk-garden-bit.paper-video-study.workers.dev/chat',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
+   body:JSON.stringify({question,paper:lastPaper})
+  })
+  if(!response.ok)throw new Error('Unavailable')
+  const data=await response.json()
+  return typeof data.answer==='string'?data.answer.trim():''
+ }catch{
+  retryAt=Date.now()+60000
+  setTimeout(updateStatus,60100)
+  return ''
+ }finally{
+  clearTimeout(timer)
+  pending.remove()
+  busy=false
+  panel.removeAttribute('aria-busy')
+  submit.disabled=useAI.disabled=false
+  updateStatus()
+ }
+}
+async function send(text,typed=true){
  clearTimeout(hideTimer)
  const question=text.trim()
- if(!question)return
+ if(!question||busy)return
  message(question,true)
  const q=question.toLowerCase()
  const matches=re=>re.test(q)
  mode='home'
  const command=matches(/rocket|로켓|발사/)?'rocket':matches(/나무|벚꽃|\btree\b|cherry/)?'tree':matches(/풍차|windmill|\bmill\b/)?'mill':matches(/집을? ?지|집을? ?만들|연구실.*(만들|지어)|build.*lab|house|cabin|집짓/)?'lab':null
  const paperId=names.findIndex(n=>q.includes(n.toLowerCase()))
+ const shortcut=Object.values(prompts).flat().concat(names).some(label=>label.toLowerCase()===q)
+ const local=shortcut||matches(/^(contact|email|cv|github|menu|help|메뉴|도움|연락처|이메일|논문|연구 분야|저자|authors?|links?)$/)
+ const gardenAction=command||matches(/^(play|resume|재생|다시 시작|움직여|일시정지|멈춰|pause|stop|hello|hi|hey|wave|안녕|하이|인사|손 흔들)[!?. ~가-힣]*$|sunset|dusk|night|노을|낮으로|daylight|sunrise|만들기|코딩해|뭐.*만들|build something|garden|정원|명령|command/)
+ if(typed&&useAI.checked&&!local&&!gardenAction&&Date.now()>=retryAt){
+  const answer=await askAI(question)
+  if(answer){
+   if(paperId!==-1)lastPaper=paperId
+   message(answer,false,[['Research →','#research']])
+   labels()
+   return
+  }
+ }
  if(matches(/^(play|resume|재생|다시 시작|움직여|일시정지|멈춰|pause|stop)$/)){
   setPause(matches(/pause|stop|일시정지|멈춰/));demo(paused?'Paused.':'Back to work!')
  }else if(command){
@@ -140,5 +196,5 @@ function send(text){
  else message('I only know this site and a few garden commands. Try “DPP”, “ICLR 2027” or “plant a tree”.',false)
  labels()
 }
-$('.chatForm').onsubmit=e=>{e.preventDefault();const q=input.value;input.value='';send(q)}
+$('.chatForm').onsubmit=e=>{e.preventDefault();if(busy)return;const q=input.value;input.value='';send(q)}
 })()
