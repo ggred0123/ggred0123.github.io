@@ -616,6 +616,11 @@ const content = {
   ],
   "awards": [
     {
+      "date": "2026",
+      "title": "BISPL Best Master's Student Award",
+      "org": "KAIST BISPL"
+    },
+    {
       "date": "Sep. 2026 – Present",
       "title": "Government-sponsored Scholarship",
       "org": "KAIST"
